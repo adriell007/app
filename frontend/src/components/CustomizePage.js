@@ -485,9 +485,18 @@ const CustomizePage = () => {
               <div className="space-y-3">
                 {services.map(service => (
                   <div key={service.id} className="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
-                    <div>
-                      <p className="text-white font-medium">{service.name}</p>
-                      <p className="text-gray-400 text-sm">R$ {service.price.toFixed(2)} • {service.duration_minutes}min</p>
+                    <div className="flex items-center space-x-3">
+                      {service.image_url && (
+                        <img 
+                          src={service.image_url} 
+                          alt={service.name}
+                          className="w-12 h-12 rounded-lg object-cover"
+                        />
+                      )}
+                      <div>
+                        <p className="text-white font-medium">{service.name}</p>
+                        <p className="text-gray-400 text-sm">R$ {service.price.toFixed(2)} • {service.duration_minutes}min</p>
+                      </div>
                     </div>
                     <button
                       onClick={() => deleteService(service.id)}
