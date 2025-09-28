@@ -300,6 +300,35 @@ const CustomizePage = () => {
                   />
                 </div>
 
+                {/* Logo Upload */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Logo do Negócio
+                  </label>
+                  <ImageUpload
+                    value={businessProfile.logo_url || ''}
+                    onChange={(url) => setBusinessProfile({...businessProfile, logo_url: url})}
+                    placeholder="Logo da empresa"
+                    data-testid="logo-upload"
+                  />
+                </div>
+
+                {/* Banner Upload */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Banner Personalizado
+                  </label>
+                  <ImageUpload
+                    value={businessProfile.banner_url || ''}
+                    onChange={(url) => setBusinessProfile({...businessProfile, banner_url: url})}
+                    placeholder="Imagem de capa/banner"
+                    data-testid="banner-upload"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">
+                    Recomendado: 1200x400px - será exibido no topo da sua página
+                  </p>
+                </div>
+
                 {/* Color Scheme */}
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-3">
