@@ -76,6 +76,14 @@ class ServiceCreate(BaseModel):
     description: Optional[str] = None
     price: float
     duration_minutes: int
+    image_url: Optional[str] = None
+
+class ServiceUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[float] = None
+    duration_minutes: Optional[int] = None
+    image_url: Optional[str] = None
 
 class Service(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
