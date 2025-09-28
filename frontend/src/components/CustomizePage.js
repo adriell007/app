@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import ImageUpload from './ImageUpload';
 import { 
   ArrowLeft, 
   Save, 
@@ -11,7 +12,8 @@ import {
   User,
   Clock,
   DollarSign,
-  Palette
+  Palette,
+  Image as ImageIcon
 } from 'lucide-react';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
