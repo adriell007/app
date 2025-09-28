@@ -55,7 +55,8 @@ const CustomizePage = () => {
     name: '',
     description: '',
     price: 0,
-    duration_minutes: 60
+    duration_minutes: 60,
+    image_url: ''
   });
 
   const weekDays = [
