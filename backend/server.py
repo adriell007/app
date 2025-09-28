@@ -95,6 +95,15 @@ class ProfessionalCreate(BaseModel):
     working_hours_end: str    # "18:00"
     service_ids: List[str]
 
+class ProfessionalUpdate(BaseModel):
+    name: Optional[str] = None
+    photo_url: Optional[str] = None
+    bio: Optional[str] = None
+    working_days: Optional[List[int]] = None
+    working_hours_start: Optional[str] = None
+    working_hours_end: Optional[str] = None
+    service_ids: Optional[List[str]] = None
+
 class Professional(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
