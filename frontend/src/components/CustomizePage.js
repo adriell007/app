@@ -108,7 +108,7 @@ const CustomizePage = () => {
     try {
       const response = await axios.post(`${API_URL}/services`, newService);
       setServices([...services, response.data]);
-      setNewService({ name: '', description: '', price: 0, duration_minutes: 60 });
+      setNewService({ name: '', description: '', price: 0, duration_minutes: 60, image_url: '' });
       setShowServiceForm(false);
     } catch (error) {
       console.error('Error creating service:', error);
