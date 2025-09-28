@@ -227,6 +227,52 @@ def prepare_for_mongo(data):
 async def root():
     return {"message": "AgendaMe API is running!"}
 
+# File Upload Routes
+@api_router.post("/upload")
+async def upload_file(file: UploadFile = File(...), current_user: User = Depends(get_current_user)):
+    # Validate file type
+    allowed_types = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif']
+    if file.content_type not in allowed_types:
+        raise HTTPException(status_code=400, detail="Tipo de arquivo não permitido. Use apenas imagens (JPG, PNG, WebP, GIF)")
+    
+    # Validate file size (max 5MB)
+    file_size = 0
+    content = await file.read()
+    file_size = len(content)
+    
+    if file_size > 5 * 1024 * 1024:  # 5MB
+        raise HTTPException(status_code=400, detail="Arquivo muito grande. Tamanho máximo: 5MB")
+    
+    # Generate unique filename
+    file_extension = file.filename.split('.')[-1] if '.' in file.filename else 'jpg'
+    unique_filename = f"{current_user.id}_{uuid.uuid4().hex[:8]}.{file_extension}"
+    file_path = UPLOAD_DIR / unique_filename
+    
+    # Save file
+    try:
+        async with aiofiles.open(file_path, 'wb') as f:
+            await f.write(content)
+        
+        # Return the file URL
+        file_url = f"/uploads/{unique_filename}"
+        return {"file_url": file_url, "filename": unique_filename}
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao salvar arquivo: {str(e)}")
+
+@api_router.delete("/upload/{filename}")
+async def delete_file(filename: str, current_user: User = Depends(get_current_user)):
+    # Check if file belongs to user (filename should start with user_id)
+    if not filename.startswith(current_user.id):
+        raise HTTPException(status_code=403, detail="Acesso negado ao arquivo")
+    
+    file_path = UPLOAD_DIR / filename
+    if file_path.exists():
+        file_path.unlink()
+        return {"message": "Arquivo deletado com sucesso"}
+    else:
+        raise HTTPException(status_code=404, detail="Arquivo não encontrado")
+
 # Auth Routes
 @api_router.post("/auth/register", response_model=Token)
 async def register(user_data: UserCreate):
