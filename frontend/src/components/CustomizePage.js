@@ -450,6 +450,20 @@ const CustomizePage = () => {
                     data-testid="service-description-input"
                   />
                   
+                  {/* Service Image Upload */}
+                  <div className="mb-4">
+                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                      Imagem do Serviço (opcional)
+                    </label>
+                    <ImageUpload
+                      value={newService.image_url}
+                      onChange={(url) => setNewService({...newService, image_url: url})}
+                      placeholder="Imagem que representa o serviço"
+                      className="w-full"
+                      data-testid="service-image-upload"
+                    />
+                  </div>
+                  
                   <div className="flex space-x-2">
                     <button
                       onClick={createService}
