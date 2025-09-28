@@ -539,14 +539,19 @@ const CustomizePage = () => {
                       data-testid="professional-name-input"
                     />
                     
-                    <input
-                      type="url"
-                      placeholder="URL da foto (opcional)"
-                      value={newProfessional.photo_url}
-                      onChange={(e) => setNewProfessional({...newProfessional, photo_url: e.target.value})}
-                      className="w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded text-white"
-                      data-testid="professional-photo-input"
-                    />
+                    {/* Professional Photo Upload */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-300 mb-2">
+                        Foto do Profissional (opcional)
+                      </label>
+                      <ImageUpload
+                        value={newProfessional.photo_url}
+                        onChange={(url) => setNewProfessional({...newProfessional, photo_url: url})}
+                        placeholder="Foto do profissional"
+                        className="w-full"
+                        data-testid="professional-photo-upload"
+                      />
+                    </div>
                     
                     <textarea
                       placeholder="Bio do profissional"
