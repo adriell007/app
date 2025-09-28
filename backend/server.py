@@ -91,6 +91,7 @@ class Service(BaseModel):
     description: Optional[str] = None
     price: float
     duration_minutes: int
+    image_url: Optional[str] = None
     user_id: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
