@@ -321,6 +321,20 @@ async def get_services(current_user: User = Depends(get_current_user)):
     services = await db.services.find({"user_id": current_user.id}).to_list(100)
     return [Service(**service) for service in services]
 
+@api_router.put("/services/{service_id}")
+async def update_service(service_id: str, service_data: ServiceUpdate, current_user: User = Depends(get_current_user)):
+    update_data = {k: v for k, v in service_data.dict().items() if v is not None}
+    
+    result = await db.services.update_one(
+        {"id": service_id, "user_id": current_user.id},
+        {"$set": update_data}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Service not found")
+    
+    updated_service = await db.services.find_one({"id": service_id})
+    return Service(**updated_service)
+
 @api_router.delete("/services/{service_id}")
 async def delete_service(service_id: str, current_user: User = Depends(get_current_user)):
     result = await db.services.delete_one({"id": service_id, "user_id": current_user.id})
