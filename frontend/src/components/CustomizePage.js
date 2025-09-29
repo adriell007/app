@@ -579,7 +579,19 @@ const CustomizePage = () => {
                   <span>Profissionais</span>
                 </h2>
                 <button
-                  onClick={() => setShowProfessionalForm(!showProfessionalForm)}
+                  onClick={() => {
+                    setEditingProfessional(null);
+                    setNewProfessional({
+                      name: '',
+                      photo_url: '',
+                      bio: '',
+                      working_days: [1, 2, 3, 4, 5],
+                      working_hours_start: '09:00',
+                      working_hours_end: '18:00',
+                      service_ids: []
+                    });
+                    setShowProfessionalForm(!showProfessionalForm);
+                  }}
                   className="bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg flex items-center space-x-2 transition-colors"
                   data-testid="add-professional-btn"
                 >
