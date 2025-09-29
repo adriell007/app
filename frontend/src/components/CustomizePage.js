@@ -446,7 +446,11 @@ const CustomizePage = () => {
                   <span>Serviços</span>
                 </h2>
                 <button
-                  onClick={() => setShowServiceForm(!showServiceForm)}
+                  onClick={() => {
+                    setEditingService(null);
+                    setNewService({ name: '', description: '', price: 0, duration_minutes: 60, image_url: '' });
+                    setShowServiceForm(!showServiceForm);
+                  }}
                   className="bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg flex items-center space-x-2 transition-colors"
                   data-testid="add-service-btn"
                 >
