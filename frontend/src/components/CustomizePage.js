@@ -108,14 +108,34 @@ const CustomizePage = () => {
 
   const createService = async () => {
     try {
-      const response = await axios.post(`${API_URL}/services`, newService);
-      setServices([...services, response.data]);
+      if (editingService) {
+        // Update existing service
+        const response = await axios.put(`${API_URL}/services/${editingService.id}`, newService);
+        setServices(services.map(s => s.id === editingService.id ? response.data : s));
+        setEditingService(null);
+      } else {
+        // Create new service
+        const response = await axios.post(`${API_URL}/services`, newService);
+        setServices([...services, response.data]);
+      }
       setNewService({ name: '', description: '', price: 0, duration_minutes: 60, image_url: '' });
       setShowServiceForm(false);
     } catch (error) {
-      console.error('Error creating service:', error);
-      alert('Erro ao criar serviço');
+      console.error('Error saving service:', error);
+      alert('Erro ao salvar serviço');
     }
+  };
+
+  const editService = (service) => {
+    setNewService({
+      name: service.name,
+      description: service.description || '',
+      price: service.price,
+      duration_minutes: service.duration_minutes,
+      image_url: service.image_url || ''
+    });
+    setEditingService(service);
+    setShowServiceForm(true);
   };
 
   const deleteService = async (serviceId) => {
