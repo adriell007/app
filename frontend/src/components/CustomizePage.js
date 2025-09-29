@@ -40,6 +40,8 @@ const CustomizePage = () => {
   const [saving, setSaving] = useState(false);
   const [showProfessionalForm, setShowProfessionalForm] = useState(false);
   const [showServiceForm, setShowServiceForm] = useState(false);
+  const [editingService, setEditingService] = useState(null);
+  const [editingProfessional, setEditingProfessional] = useState(null);
   
   const [newProfessional, setNewProfessional] = useState({
     name: '',
