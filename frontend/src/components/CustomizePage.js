@@ -683,7 +683,7 @@ const CustomizePage = () => {
                       className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-white transition-colors"
                       data-testid="create-professional-btn"
                     >
-                      Criar Profissional
+                      {editingProfessional ? 'Salvar Alterações' : 'Criar Profissional'}
                     </button>
                     <button
                       onClick={() => setShowProfessionalForm(false)}
