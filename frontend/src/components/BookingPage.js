@@ -412,28 +412,68 @@ Aguardo confirmação!`;
             {/* Booking Summary */}
             <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 mb-6">
               <h3 className="text-lg font-semibold mb-4">Resumo do Agendamento</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                <div className="flex items-center space-x-2">
-                  <User className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-400">Profissional:</span>
-                  <span className="text-white font-medium">{selectedProfessional?.name}</span>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <User className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-400">Profissional:</span>
+                    <span className="text-white font-medium">{selectedProfessional?.name}</span>
+                  </div>
+                  <button
+                    onClick={() => setStep(1)}
+                    className="text-blue-400 hover:text-blue-300 text-sm transition-colors"
+                    data-testid="change-professional-btn"
+                  >
+                    Alterar
+                  </button>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <DollarSign className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-400">Serviço:</span>
-                  <span className="text-white font-medium">{selectedService?.name}</span>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <DollarSign className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-400">Serviço:</span>
+                    <span className="text-white font-medium">{selectedService?.name}</span>
+                  </div>
+                  <button
+                    onClick={() => setStep(2)}
+                    className="text-blue-400 hover:text-blue-300 text-sm transition-colors"
+                    data-testid="change-service-btn"
+                  >
+                    Alterar
+                  </button>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Calendar className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-400">Data:</span>
-                  <span className="text-white font-medium">{formatDate(selectedDate)}</span>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <Calendar className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-400">Data:</span>
+                    <span className="text-white font-medium">{formatDate(selectedDate)}</span>
+                  </div>
+                  <button
+                    onClick={() => setStep(3)}
+                    className="text-blue-400 hover:text-blue-300 text-sm transition-colors"
+                    data-testid="change-date-btn"
+                  >
+                    Alterar
+                  </button>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-400">Horário:</span>
-                  <span className="text-white font-medium">{selectedTime}</span>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <Clock className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-400">Horário:</span>
+                    <span className="text-white font-medium">{selectedTime}</span>
+                  </div>
+                  <button
+                    onClick={() => setStep(3)}
+                    className="text-blue-400 hover:text-blue-300 text-sm transition-colors"
+                    data-testid="change-time-btn"
+                  >
+                    Alterar
+                  </button>
                 </div>
               </div>
+              
               <div className="mt-4 pt-4 border-t border-gray-700">
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-semibold">Total:</span>
