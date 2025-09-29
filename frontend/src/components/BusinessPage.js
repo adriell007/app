@@ -188,10 +188,21 @@ const BusinessPage = () => {
                   className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300"
                   data-testid={`service-${service.id}`}
                 >
+                  {/* Service Image */}
+                  {service.image_url && (
+                    <div className="mb-4">
+                      <img 
+                        src={service.image_url} 
+                        alt={service.name}
+                        className="w-full h-32 md:h-40 object-cover rounded-lg"
+                      />
+                    </div>
+                  )}
+                  
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-semibold text-white">{service.name}</h3>
                     <div 
-                      className="px-3 py-1 rounded-full text-sm font-medium text-white"
+                      className="px-3 py-1 rounded-full text-sm font-medium text-white flex-shrink-0 ml-2"
                       style={{ backgroundColor: accentColor }}
                     >
                       R$ {service.price.toFixed(2)}
