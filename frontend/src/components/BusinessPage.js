@@ -97,12 +97,12 @@ const BusinessPage = () => {
         )}
         
         <div className={`${profile.banner_url ? 'absolute bottom-0 left-0 right-0' : 'pt-20'} pb-8`}>
-          <div className="container mx-auto px-6">
-            <div className="flex flex-col md:flex-row items-start md:items-end space-y-4 md:space-y-0 md:space-x-6">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="flex flex-col md:flex-row items-center md:items-end space-y-4 md:space-y-0 md:space-x-6">
               
               {/* Logo */}
               {profile.logo_url && (
-                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white">
+                <div className="w-20 h-20 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white flex-shrink-0">
                   <img 
                     src={profile.logo_url} 
                     alt={profile.business_name}
