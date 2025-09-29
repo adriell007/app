@@ -159,15 +159,15 @@ const BusinessPage = () => {
               {/* CTA Button */}
               <Link
                 to={`/book/${slug}`}
-                className="px-8 py-4 rounded-lg text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center space-x-2"
+                className="px-6 md:px-8 py-3 md:py-4 rounded-lg text-white font-semibold text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center space-x-2 w-full md:w-auto justify-center"
                 style={{ 
                   background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
                 }}
                 data-testid="book-appointment-btn"
               >
-                <Calendar className="w-5 h-5" />
+                <Calendar className="w-4 md:w-5 h-4 md:h-5" />
                 <span>Agendar Horário</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 md:w-5 h-4 md:h-5" />
               </Link>
             </div>
           </div>
