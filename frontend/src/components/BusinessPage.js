@@ -112,13 +112,13 @@ const BusinessPage = () => {
               )}
               
               {/* Business Info */}
-              <div className="flex-1">
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-2" data-testid="business-name">
+              <div className="flex-1 text-center md:text-left">
+                <h1 className="text-2xl md:text-5xl font-bold text-white mb-2" data-testid="business-name">
                   {profile.business_name}
                 </h1>
                 
                 {profile.description && (
-                  <p className="text-lg text-gray-300 mb-4 max-w-2xl" data-testid="business-description">
+                  <p className="text-base md:text-lg text-gray-300 mb-4 max-w-2xl" data-testid="business-description">
                     {profile.description}
                   </p>
                 )}
