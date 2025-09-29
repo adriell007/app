@@ -152,8 +152,16 @@ const CustomizePage = () => {
 
   const createProfessional = async () => {
     try {
-      const response = await axios.post(`${API_URL}/professionals`, newProfessional);
-      setProfessionals([...professionals, response.data]);
+      if (editingProfessional) {
+        // Update existing professional
+        const response = await axios.put(`${API_URL}/professionals/${editingProfessional.id}`, newProfessional);
+        setProfessionals(professionals.map(p => p.id === editingProfessional.id ? response.data : p));
+        setEditingProfessional(null);
+      } else {
+        // Create new professional
+        const response = await axios.post(`${API_URL}/professionals`, newProfessional);
+        setProfessionals([...professionals, response.data]);
+      }
       setNewProfessional({
         name: '',
         photo_url: '',
@@ -165,9 +173,23 @@ const CustomizePage = () => {
       });
       setShowProfessionalForm(false);
     } catch (error) {
-      console.error('Error creating professional:', error);
-      alert('Erro ao criar profissional');
+      console.error('Error saving professional:', error);
+      alert('Erro ao salvar profissional');
     }
+  };
+
+  const editProfessional = (professional) => {
+    setNewProfessional({
+      name: professional.name,
+      photo_url: professional.photo_url || '',
+      bio: professional.bio || '',
+      working_days: professional.working_days,
+      working_hours_start: professional.working_hours_start,
+      working_hours_end: professional.working_hours_end,
+      service_ids: professional.service_ids || []
+    });
+    setEditingProfessional(professional);
+    setShowProfessionalForm(true);
   };
 
   const deleteProfessional = async (profId) => {
