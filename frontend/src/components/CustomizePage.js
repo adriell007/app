@@ -518,7 +518,7 @@ const CustomizePage = () => {
                       className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-white transition-colors"
                       data-testid="create-service-btn"
                     >
-                      Criar Serviço
+                      {editingService ? 'Salvar Alterações' : 'Criar Serviço'}
                     </button>
                     <button
                       onClick={() => setShowServiceForm(false)}
