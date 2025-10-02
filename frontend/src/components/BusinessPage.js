@@ -96,13 +96,13 @@ const BusinessPage = () => {
           </div>
         )}
         
-        <div className={`${profile.banner_url ? 'absolute bottom-0 left-0 right-0' : 'pt-20'} pb-8`}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="flex flex-col md:flex-row items-center md:items-end space-y-4 md:space-y-0 md:space-x-6">
+        <div className={`${profile.banner_url ? 'absolute bottom-0 left-0 right-0' : 'pt-8 md:pt-20'} pb-6 md:pb-8`}>
+          <div className="container mx-auto px-4 md:px-6 max-w-7xl">
+            <div className="flex flex-col items-center space-y-4 md:flex-row md:items-end md:space-y-0 md:space-x-6">
               
               {/* Logo */}
               {profile.logo_url && (
-                <div className="w-20 h-20 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white flex-shrink-0">
+                <div className="w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white flex-shrink-0">
                   <img 
                     src={profile.logo_url} 
                     alt={profile.business_name}
@@ -112,8 +112,8 @@ const BusinessPage = () => {
               )}
               
               {/* Business Info */}
-              <div className="flex-1 text-center md:text-left">
-                <h1 className="text-2xl md:text-5xl font-bold text-white mb-2" data-testid="business-name">
+              <div className="flex-1 text-center md:text-left min-w-0">
+                <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-2 break-words" data-testid="business-name">
                   {profile.business_name}
                 </h1>
                 
