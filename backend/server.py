@@ -20,10 +20,14 @@ import aiofiles
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
+# Import database configuration
+from config import DatabaseConfig
+
+# MongoDB connection using configuration
+mongo_url = DatabaseConfig.get_mongo_url()
+db_name = DatabaseConfig.get_db_name()
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+db = client[db_name]
 
 # Security
 SECRET_KEY = os.environ.get('SECRET_KEY', secrets.token_hex(32))
