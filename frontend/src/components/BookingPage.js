@@ -301,9 +301,20 @@ Aguardo confirmação!`;
                   className="p-6 bg-gray-800 rounded-lg border border-gray-700 hover:border-blue-500 transition-all duration-300 text-left"
                   data-testid={`select-service-${service.id}`}
                 >
+                  {/* Service Image */}
+                  {service.image_url && (
+                    <div className="mb-4">
+                      <img 
+                        src={service.image_url} 
+                        alt={service.name}
+                        className="w-full h-32 md:h-40 object-cover rounded-lg"
+                      />
+                    </div>
+                  )}
+                  
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-semibold text-white">{service.name}</h3>
-                    <div className="flex items-center text-green-400">
+                    <div className="flex items-center text-green-400 ml-2 flex-shrink-0">
                       <DollarSign className="w-5 h-5" />
                       <span className="text-lg font-bold">{service.price.toFixed(2)}</span>
                     </div>
