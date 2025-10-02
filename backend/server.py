@@ -230,7 +230,19 @@ def prepare_for_mongo(data):
 
 @api_router.get("/")
 async def root():
-    return {"message": "AgendaMe API is running!"}
+    return {
+        "message": "AgendaMe API is running!",
+        "database": DatabaseConfig.get_connection_info()
+    }
+
+@api_router.get("/database-info")
+async def get_database_info():
+    """Endpoint para verificar informações do banco de dados"""
+    return {
+        "connection_info": DatabaseConfig.get_connection_info(),
+        "collections": ["users", "business_profiles", "professionals", "services", "appointments"],
+        "environment": os.environ.get('ENVIRONMENT', 'development')
+    }
 
 # File Upload Routes
 @api_router.post("/upload")
