@@ -310,8 +310,22 @@ const Dashboard = () => {
                       {window.location.origin}/business/{businessProfile.slug}
                     </code>
                     <button
-                      onClick={() => navigator.clipboard.writeText(`${window.location.origin}/business/${businessProfile.slug}`)}
-                      className="ml-2 text-gray-400 hover:text-white text-xs"
+                      onClick={() => {
+                        const url = `${window.location.origin}/business/${businessProfile.slug}`;
+                        navigator.clipboard.writeText(url).then(() => {
+                          alert('Link copiado para a área de transferência!');
+                        }).catch(() => {
+                          // Fallback for older browsers
+                          const textArea = document.createElement('textarea');
+                          textArea.value = url;
+                          document.body.appendChild(textArea);
+                          textArea.select();
+                          document.execCommand('copy');
+                          document.body.removeChild(textArea);
+                          alert('Link copiado para a área de transferência!');
+                        });
+                      }}
+                      className="ml-2 text-gray-400 hover:text-white text-xs hover:bg-gray-700 px-2 py-1 rounded transition-colors"
                       data-testid="copy-link-btn"
                     >
                       Copiar
