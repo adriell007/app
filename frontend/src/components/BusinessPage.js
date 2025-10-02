@@ -157,18 +157,20 @@ const BusinessPage = () => {
               </div>
               
               {/* CTA Button */}
-              <Link
-                to={`/book/${slug}`}
-                className="px-6 md:px-8 py-3 md:py-4 rounded-lg text-white font-semibold text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center space-x-2 w-full md:w-auto justify-center"
-                style={{ 
-                  background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
-                }}
-                data-testid="book-appointment-btn"
-              >
-                <Calendar className="w-4 md:w-5 h-4 md:h-5" />
-                <span>Agendar Horário</span>
-                <ArrowRight className="w-4 md:w-5 h-4 md:h-5" />
-              </Link>
+              <div className="w-full md:w-auto flex justify-center md:justify-end">
+                <Link
+                  to={`/book/${slug}`}
+                  className="px-6 md:px-8 py-3 md:py-4 rounded-lg text-white font-semibold text-sm md:text-base lg:text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center space-x-2 max-w-xs md:max-w-none"
+                  style={{ 
+                    background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
+                  }}
+                  data-testid="book-appointment-btn"
+                >
+                  <Calendar className="w-4 h-4 flex-shrink-0" />
+                  <span className="whitespace-nowrap">Agendar Horário</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
