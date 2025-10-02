@@ -118,17 +118,17 @@ const BusinessPage = () => {
                 </h1>
                 
                 {profile.description && (
-                  <p className="text-base md:text-lg text-gray-300 mb-4 max-w-2xl" data-testid="business-description">
+                  <p className="text-sm md:text-base lg:text-lg text-gray-300 mb-4 max-w-2xl break-words" data-testid="business-description">
                     {profile.description}
                   </p>
                 )}
                 
                 {/* Contact Info */}
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 md:gap-4">
                   {profile.address && (
                     <div className="flex items-center text-gray-300">
-                      <MapPin className="w-4 h-4 mr-2" />
-                      <span className="text-sm">{profile.address}</span>
+                      <MapPin className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2 flex-shrink-0" />
+                      <span className="text-xs md:text-sm break-words">{profile.address}</span>
                     </div>
                   )}
                   
