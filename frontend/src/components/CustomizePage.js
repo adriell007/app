@@ -344,6 +344,29 @@ const CustomizePage = () => {
                   />
                 </div>
 
+                {/* Custom URL */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    URL Personalizada do Site
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-600 bg-gray-600 text-gray-400 text-sm">
+                      {window.location.origin}/business/
+                    </span>
+                    <input
+                      type="text"
+                      value={businessProfile.custom_slug || businessProfile.slug || ''}
+                      onChange={(e) => setBusinessProfile({...businessProfile, custom_slug: e.target.value})}
+                      className="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-r-lg text-white focus:outline-none focus:border-blue-500"
+                      placeholder="meu-salao"
+                      data-testid="custom-slug-input"
+                    />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Apenas letras, números e hífens. Mínimo 3 caracteres.
+                  </p>
+                </div>
+
                 {/* Logo Upload */}
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
