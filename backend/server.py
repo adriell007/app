@@ -418,6 +418,26 @@ async def get_business_profile(current_user: User = Depends(get_current_user)):
 async def update_business_profile(profile_data: BusinessProfileUpdate, current_user: User = Depends(get_current_user)):
     update_data = {k: v for k, v in profile_data.dict().items() if v is not None}
     
+    # Check if custom_slug is unique (if provided)
+    if 'custom_slug' in update_data and update_data['custom_slug']:
+        slug = update_data['custom_slug'].lower().replace(' ', '-').replace('_', '-')
+        # Remove special characters and keep only alphanumeric and hyphens
+        import re
+        slug = re.sub(r'[^a-z0-9-]', '', slug)
+        
+        if len(slug) < 3:
+            raise HTTPException(status_code=400, detail="URL personalizada deve ter pelo menos 3 caracteres")
+        
+        existing = await db.business_profiles.find_one({
+            "slug": slug, 
+            "user_id": {"$ne": current_user.id}
+        })
+        if existing:
+            raise HTTPException(status_code=400, detail="Esta URL já está em uso. Escolha outra.")
+        
+        update_data['slug'] = slug
+        del update_data['custom_slug']
+    
     result = await db.business_profiles.update_one(
         {"user_id": current_user.id},
         {"$set": update_data}
