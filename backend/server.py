@@ -176,6 +176,7 @@ class BusinessProfileUpdate(BaseModel):
     whatsapp: Optional[str] = None
     address: Optional[str] = None
     color_scheme: Optional[Dict[str, str]] = None
+    custom_slug: Optional[str] = None
 
 # === UTILITY FUNCTIONS ===
 
